@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de upgrade de plano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c100e;--sf:#161b18;--sf2:#1e2421;--tx:#f1f5ee;--mut:#a0aaa3;--bd:#2b332f;--bdi:#6f7c74;--ac:#c6e63a;--acT:#c6e63a;--onac:#0f130f;--wbg:rgba(251,191,36,.1);--wbd:rgba(251,191,36,.4);--wtx:#fcd34d;--ebg:rgba(255,99,99,.12);--ebd:rgba(255,120,120,.65);--errc:#ff7b7b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#eceee6;--sf:#fff;--sf2:#f3f5ee;--tx:#111611;--mut:#586258;--bd:#dde1d6;--bdi:#848e84;--acT:#4b6200;--wbg:#fffbeb;--wbd:#fde68a;--wtx:#7c4a03;--ebg:rgba(220,38,38,.08);--ebd:rgba(220,38,38,.5);--errc:#b42318;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+@media (min-width:860px){main{max-width:1000px;padding-top:28px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.mark{flex:none;width:32px;height:32px;border-radius:10px;background:var(--ac);color:var(--onac);display:grid;place-items:center;font-weight:700}
+h1{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0}
+.u{text-transform:none}
+.acts2{display:flex;gap:8px;flex:none}
+.pill{padding:8px 14px;min-height:40px;border:1px solid var(--bdi);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--ac)}.pill.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+@media (min-width:860px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.tabs button{min-height:52px;padding:8px 12px;border:1px solid var(--bd);border-radius:18px;background:var(--sf);color:var(--tx);font:inherit;font-size:14px;line-height:1.3;text-align:center;cursor:pointer}
+.tabs button:hover{border-color:var(--ac)}.tabs button.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+:root[data-theme="light"] button:focus-visible,:root[data-theme="light"] summary:focus-visible{outline-color:var(--acT)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:26px;padding:22px}
+@media (min-width:860px){.card{padding:28px}}
+.eye{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--acT)}
+h2{margin:0;font-size:clamp(24px,4.6vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.sub{font-size:13.5px;color:var(--mut);margin:8px 0 4px;max-width:58ch}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:6px}
+@media (min-width:860px){.grid{grid-template-columns:1.15fr .85fr;gap:28px}}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:1px solid var(--bdi);border-radius:14px;background:var(--sf2);color:var(--tx);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(198,230,58,.28)}
+input[aria-invalid="true"]{border-color:#ff6b6b}
+.mo{position:relative}.mo span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--acT);font-weight:600;font-size:15px;pointer-events:none}.mo input{padding-left:44px}
+.dt{position:relative}.dt input{padding-right:52px}
+.cal{position:absolute;right:3px;top:3px;bottom:3px;width:44px;border:0;border-radius:11px;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.cal:hover{background:rgba(198,230,58,.16);color:var(--acT)}
+.pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(320px,100%);box-sizing:border-box;background:var(--sf2);border:1px solid var(--bdi);border-radius:18px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ph{display:flex;align-items:center;gap:2px;margin-bottom:8px}.ph b{flex:1;text-align:center;font-weight:600;font-size:14px;text-transform:capitalize}
+.ph button{width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:17px;line-height:1;cursor:pointer}
+.ph button:hover,.pf button:hover,.pg button:hover{background:rgba(198,230,58,.16)}
+.pg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.pg i{font-style:normal;font-size:11px;color:var(--mut);padding:4px 0}
+.pg button{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.pg .hj{box-shadow:inset 0 0 0 1px var(--acT)}.pg .sel{background:var(--ac);color:var(--onac);font-weight:600}
+.pf{display:flex;justify-content:flex-end;margin-top:6px}.pf button{border:0;border-radius:999px;background:none;color:var(--acT);font:inherit;font-size:13px;font-weight:600;padding:10px 14px;cursor:pointer}
+.res{margin-top:24px}.res .eye{margin-bottom:2px}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd);color:var(--mut);font-size:13px}
+.res div span:last-child{color:var(--tx);font-weight:500;text-align:right}
+.rp{background:var(--ac);color:var(--onac);border-radius:22px;padding:22px;align-self:start;display:flex;flex-direction:column;gap:18px}
+.tot{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tl{font-size:13px;font-weight:600;opacity:.75}
+.big{font-size:clamp(32px,4.4vw,48px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--onac);white-space:nowrap}
+.cta{min-height:52px;padding:0 24px;border:0;border-radius:999px;background:#0d0f0e;color:var(--ac);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.cta:hover{filter:brightness(1.25)}.cta:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.cta:focus-visible{outline:3px solid #0d0f0e;outline-offset:3px}
+@media (min-width:860px){.rp{position:sticky;top:16px;gap:22px}}
+@media (max-width:859px){.rp{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 14px 12px 18px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.4)}.big{font-size:24px}.cta{min-height:46px;padding:0 16px;font-size:14px;flex:none}.hm{display:none}.u{text-transform:capitalize}.top .pill{padding:8px 12px;font-size:12px}}
+.pm{margin-top:16px;border:1px solid var(--bd);border-radius:14px;padding:2px 14px 10px}
+.pm summary{cursor:pointer;font-size:13px;color:var(--mut);padding:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mp{margin-top:18px;background:var(--sf2);border-radius:18px;padding:6px 16px 16px}
+.mp label{margin:10px 0 6px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.seg button{min-height:40px;padding:8px 14px;border:1px solid var(--bdi);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.seg button:hover{border-color:var(--ac)}.seg button.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}
+.msg{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font:13px/1.65 Inter,system-ui,sans-serif;resize:vertical;overflow:hidden}
+.btn{margin-top:10px;min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:var(--ac);color:var(--onac);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.sec{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--bdi)}
+.btn.sm{margin:6px 0 0;min-height:36px;padding:6px 14px;font-size:12px}
+.hint{font-size:12.5px;color:var(--mut);margin:8px 0}
+.warn{margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--wbg);border:1px solid var(--wbd);color:var(--wtx);font-size:13px}
+.warn.err{background:var(--ebg);border-color:var(--ebd);color:var(--tx)}
+.prow{border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:10px;display:grid;gap:10px}
+.ph2{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;align-items:end}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nums input{padding:10px 8px;text-align:right}
+@media (min-width:700px){.prow{grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);align-items:end}}
+@media (max-width:380px){.nums{grid-template-columns:1fr 1fr}}
+.prow label{margin:0;font-size:12px}.prow label input{margin-top:4px}
+.x{height:48px;border:1px solid var(--bdi);border-radius:14px;background:transparent;color:var(--mut);cursor:pointer}.x:hover{color:#ff6b6b;border-color:#ff6b6b}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:480px){.two{grid-template-columns:1fr}.fs{padding:2px 12px 14px}select{padding-left:12px;padding-right:6px}}
+.fs{border:1px solid var(--bd);border-radius:18px;margin:18px 0 0;padding:2px 16px 16px;min-width:0}
+.fs.new{border-color:color-mix(in srgb,var(--acT) 45%,var(--bd))}
+legend{padding:0 8px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--acT)}
+.mo input{font-weight:600}
+.ai{display:flex;gap:9px;align-items:flex-start}.ai+.ai{margin-top:8px}
+.ic{flex:none;width:18px;height:18px;margin-top:2px}.warn.err .ic{color:var(--errc)}
+.why{font-size:13px;font-weight:600}
+@keyframes fin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.warn{animation:fin .22s ease-out}.cta.ok{animation:pop .28s ease-out}
+@media (max-width:859px){.tot{flex:1}.big{font-size:clamp(20px,6.4vw,26px)}.cta{padding:0 18px}.rp{gap:10px}}
+@media (max-width:479px){.cta .m{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.hide{display:none}
+</style></head><body><main>
+<div class="top"><div class="brand"><span class="mark" aria-hidden="true">↑</span><h1><span class="hm">Calculadora de </span><span class="u">upgrade</span></h1></div><div class="acts2"><button type="button" class="pill" id="theme" aria-label="Alternar entre tema escuro e claro">☾ Escuro</button><button type="button" class="pill" id="gear" aria-pressed="false">⚙︎ Preços</button></div></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Tipo de upgrade"></div>
+<div id="panels"></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),r2=v=>Math.sign(v)*Math.round(Math.abs(v)*100+1e-7)/100;
+const setTh=(t,save)=>{document.documentElement.setAttribute('data-theme',t);$('theme').textContent=t=='dark'?'☾ Escuro':'☀︎ Claro';if(save){try{localStorage.setItem('theme',t)}catch(e){}}};
+{let t0;try{t0=localStorage.getItem('theme')}catch(e){}setTh(t0=='light'?'light':'dark')}
+$('theme').onclick=()=>setTh(document.documentElement.getAttribute('data-theme')=='dark'?'light':'dark',true);
+const pn=s=>{s=String(s).trim();if(s==='')return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s)};
+const num=i=>pn($(i).value),fmt=v=>v.toFixed(2).replace('.',','),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=id=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec($(id).value);if(!m)return'';const[,d,mo,y]=m,t=new Date(Date.UTC(+y,+mo-1,+d));return t.getUTCFullYear()==+y&&t.getUTCMonth()==+mo-1&&t.getUTCDate()==+d?`${y}-${mo}-${d}`:''};
+// Tabela de preços: [nome, mensal, anual por mês, total anual]
+const OFF=[['Essencial',89.9,80.91,970.92],['Controle',134.9,121.41,1456.92],['Avançado',179.9,161.91,1942.92]];
+let PL;try{PL=JSON.parse(localStorage.getItem('pl2'))}catch(e){}if(!Array.isArray(PL)||!PL.length)PL=OFF.map(x=>x.slice());PL.forEach(p=>{if(p[0]=='Avançado'&&p[2]==161.92)p[2]=161.91});
+const sv=()=>{try{localStorage.setItem('pl2',JSON.stringify(PL))}catch(e){}};
+const IC={e:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',w:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>',i:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>'};
+const CAL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const inp=(id,l,t)=>{const lb=`<label for="${id}">${l}</label>`;
+if(t==='date')return lb+`<div class="dt"><input id="${id}" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off"><button type="button" class="cal" aria-label="Abrir calendário">${CAL}</button></div>`;
+if(t==='text')return lb+`<input id="${id}" type="text" autocomplete="off">`;
+if(t==='int')return lb+`<input id="${id}" type="text" inputmode="numeric" autocomplete="off">`;
+return lb+`<div class="mo"><span aria-hidden="true">R$</span><input id="${id}" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>`};
+const sel=id=>`<label for="${id}">Plano</label><select id="${id}"></select>`;
+const blk=(lg,cls,h)=>`<fieldset class="fs ${cls}"><legend>${lg}</legend>${h}</fieldset>`;
+const alerts=k=>`<div class="warn hide" id="v${k}" role="alert"></div><div class="warn hide" id="w${k}" role="status"></div>`;
+const rows=r=>r.length?`<div class="res"><p class="eye">Como o total se forma</p>${r.map(([id,l])=>`<div><span>${l}</span><span id="${id}">—</span></div>`).join('')}</div>`:'';
+const hero=(k,b)=>`<aside class="rp"><div class="tot" aria-live="polite"><span class="tl">${b[1]}</span><span class="big" id="${b[0]}">—</span><span class="why" id="why${k}" hidden>Confira os valores</span></div><button type="button" class="cta" data-c="m${k}"><span class="t">Copiar</span><span class="m"> mensagem</span></button></aside>`;
+const mp=(k,x)=>`<div class="mp"><label for="m${k}" class="eye">Mensagem para o cliente</label>${x||''}<textarea class="msg" id="m${k}" readonly placeholder="A mensagem aparece aqui quando os campos estiverem preenchidos."></textarea></div>`;
+const pm=x=>x?`<details class="pm"><summary>Personalizar mensagem</summary>${x}</details>`:'';
+const P=[
+{t:'Anual parcelado → Anual',s:'Cliente que pagou o anual parcelado no cartão (até 12x) e quer subir para outro plano anual.',
+ seg:'<div class="seg" role="group" aria-label="Tipo de mensagem"><button type="button" class="on" aria-pressed="true" data-v="0">Cliente alterou no sistema</button><button type="button" aria-pressed="false" data-v="1">Cliente pediu a alteração</button></div>',
+ f:blk('Plano atual','',sel('s1a')+inp('i1a','Valor da parcela (por mês)'))+blk('Plano novo','new',sel('s1b')+inp('i1b','Valor da parcela (por mês)'))+inp('i1m','Parcelas restantes (meses até o fim do contrato)','int'),
+ r:[['r1d','Diferença por parcela']],b:['r1t','A cobrar'],
+ x:`<div class="two"><div>${inp('i1na','Plano atual (nome na mensagem)','text')}</div><div>${inp('i1nb','Plano novo (nome na mensagem)','text')}</div></div>`},
+{t:'Mensal → Anual',s:'Cliente no mensal (pré-pago) que pede o anual. Os dias já pagos da mensalidade viram crédito e são somados ao vencimento da anuidade. O valor da mensalidade não altera a conta.',
+ f:inp('i2u','Data da última mensalidade paga','date')+inp('i2s','Data da solicitação da mudança para o anual','date'),
+ r:[['r2f','Mensalidade paga vale até (+30 dias)'],['r2d','Dias de crédito'],['r2a','Anual sem crédito (12 meses)']],b:['r2e','Anual válido até'],x:inp('i2n','Nome do cliente','text')},
+{t:'Anual à vista → Anual',s:'Cliente que pagou o anual à vista (há mais tempo) e quer subir para outro plano anual.',
+ f:blk('Plano atual','',sel('s3a')+inp('i3a','Valor total do anual'))+blk('Plano novo','new',sel('s3b')+inp('i3b','Valor total do anual'))+inp('i3m','Meses restantes da vigência','int'),
+ r:[['r3a','Mensal equivalente (total ÷ 12)'],['r3d','Diferença mensal']],b:['r3t','A cobrar'],x:''},
+{t:'Anual recém-pago → Anual',s:'Cliente que pagou o anual há poucos dias e pede upgrade para outro anual: só subtração dos valores totais.',
+ f:blk('Plano atual','',sel('s4a')+inp('i4a','Valor total do anual'))+blk('Plano novo','new',sel('s4b')+inp('i4b','Valor total do anual')),
+ r:[],b:['r4t','A cobrar (novo − atual)'],x:''},
+{t:'Tabela de preços',s:'Padrão: preços oficiais de 19/10/2026. Edite valores, cadastre planos antigos (ex.: “Controle antigo”) ou remova. Fica salvo neste navegador.',
+ f:'<div class="hint">“Anual/mês” é usado na aba Anual parcelado; “Anual total”, nas abas Anual à vista e Anual recém-pago. Avançado: 1.942,92 ÷ 12 = 161,91.</div><div id="pt"></div><div class="warn hide" id="undo" role="status"></div><div class="acts"><button type="button" class="btn" id="padd">+ Adicionar plano</button><button type="button" class="btn sec" id="preset">Restaurar oficiais</button></div>'}
+];
+$('tabs').innerHTML=P.slice(0,4).map((p,i)=>`<button type="button" role="tab" id="tab${i}" data-p="${i}" aria-controls="p${i}" aria-selected="${i==0}" class="${i?'':'on'}">${p.t}</button>`).join('');
+$('panels').innerHTML=P.map((p,i)=>`<section class="card ${i?'hide':''}" id="p${i}" ${i<4?`role="tabpanel" aria-labelledby="tab${i}"`:'aria-label="Tabela de preços"'}><p class="eye">${i<4?'Upgrade de plano':'Configuração'}</p><h2>${p.t}</h2><p class="sub">${p.s}</p>${i<4?`<div class="grid"><div class="inp">${p.f}${alerts(i+1)}${rows(p.r)}${pm(p.x)}</div>${hero(i+1,p.b)}</div>${mp(i+1,p.seg)}`:p.f}</section>`).join('');
+// menus de plano → preenchem o valor: [menu, campo, coluna da tabela]
+const NM={s1a:'i1na',s1b:'i1nb'};
+const SEL=[['s1a','i1a',2],['s1b','i1b',2],['s3a','i3a',3],['s3b','i3b',3],['s4a','i4a',3],['s4b','i4b',3]];
+function syncSel(s,i,k){const e=$(s);if($(i).value.trim()===''){if(e.value!=='custom')e.value='';return}const v=num(i),x=PL.findIndex(p=>Math.abs(p[k]-v)<0.005);e.value=x>=0?String(x):'custom'}
+function rebuild(){SEL.forEach(([s,i,k])=>{$(s).innerHTML='<option value="">Escolher da tabela de preços</option>'+PL.map((p,x)=>`<option value="${x}">${esc(p[0])} – ${R(p[k])}</option>`).join('')+'<option value="custom">Outro valor (personalizado)</option>';syncSel(s,i,k)})}
+// avisos de valor fora da tabela
+function warn(){[['w1',['i1a','i1b'],2],['w3',['i3a','i3b'],3],['w4',['i4a','i4b'],3]].forEach(([w,ids,k])=>{const bad=ids.filter(i=>!isNaN(num(i))&&num(i)>0&&!PL.some(p=>Math.abs(p[k]-num(i))<0.005));const el=$(w);el.classList.toggle('hide',!bad.length);
+el.innerHTML=bad.length?`<div class="ai">${IC.w}<span>${bad.map(i=>R(num(i))).join(' e ')} não consta${bad.length>1?'m':''} na tabela (cliente com valor diferente). O cálculo usa o valor digitado. <button type="button" class="btn sm" data-w="${w}">Salvar na tabela de preços</button></span></div>`:'';
+const bt=el.querySelector('[data-w]');if(bt)bt.onclick=()=>{bad.forEach(i=>{const v=num(i);if(PL.some(p=>Math.abs(p[k]-v)<0.005))return;PL.push(k==2?['Personalizado '+R(v)+'/mês',0,v,r2(v*12)]:['Personalizado '+R(v),0,r2(v/12),v])});sv();tbl();rebuild();warn()}})}
+const dash=ids=>ids.forEach(i=>$(i).textContent='—');
+const Pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))},Ad=(d,k)=>new Date(d.getTime()+k*864e5),Fd=d=>d.toLocaleDateString('pt-BR',{timeZone:'UTC'});
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const Am=(d,n)=>{const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)),l=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(d.getUTCDate(),l));return x};
+let mv1=0;
+function c1(){const a=num('i1a'),b=num('i1b'),m=num('i1m');if([a,b,m].some(isNaN)){dash(['r1d','r1t']);$('m1').value='';return}
+const d=r2(b-a),t=r2(d*m),na=$('i1na').value.trim()||'atual',nb=$('i1nb').value.trim()||'novo',x=Math.floor(m),ms=m==1?'1 mês':m+' meses',falta=m==1?'falta':'faltam',pg=x>1?` ou parcelado em até ${x}x no cartão de crédito`:'';
+$('r1d').textContent=R(d);$('r1t').textContent=R(t);
+$('m1').value=mv1==1?`Olá, tudo bem?\nPara realizar a alteração do plano ${na} Anual para o plano ${nb} Anual, é necessário pagar a diferença de valor entre os planos.\nHoje o plano ${na} anual é ${R(a)} por mês e o plano ${nb} é ${R(b)} por mês.\nComo ainda ${falta} ${ms} para concluir o período contratado, o cálculo fica assim: ${R(d)} x ${ms} = ${R(t)}.\nEsse valor pode ser pago: À vista via Pix/boleto bancário${pg}. Como você prefere prosseguir?`:`Olá, tudo bem?\nAqui é do Codental. Verificamos que foi realizada uma alteração no sistema para o plano ${nb} Anual, porém o pagamento efetuado foi referente ao plano ${na} Anual.\nPara manter o plano ${nb} ativo, é necessário realizar o pagamento da diferença de valor entre os planos: ${na} anual foi ${R(a)}, o plano ${nb} é ${R(b)}.\nComo ainda ${falta} ${ms} para concluir o período contratado, o cálculo fica assim: ${R(d)} x ${ms} = ${R(t)}.\nEsse valor pode ser pago: À vista via Pix/boleto bancário${pg}. Como você prefere prosseguir?`}
+function c2(){const u=iso('i2u'),s=iso('i2s');if(!u||!s){dash(['r2f','r2d','r2a','r2e']);$('m2').value='';return}
+const fim=Ad(Pd(u),30),dias=Math.max(0,Math.round((fim-Pd(s))/864e5)),fa=Am(Pd(s),12),fe=Ad(fa,dias),hj=s==hojeISO(),nome=$('i2n').value.trim()||'Fulano';
+$('r2f').textContent=Fd(fim);$('r2d').textContent=dias+(dias==1?' dia':' dias');$('r2a').textContent=Fd(fa);$('r2e').textContent=Fd(fe);
+$('m2').value=`${nome}, somente para te explicar certinho como funciona essa alteração.\n\nVocê realizou o pagamento da sua última mensalidade no dia ${Fd(Pd(u))} e, como solicitou migrar para o plano anual ${hj?'hoje mesmo':'no dia '+Fd(Pd(s))}, ajustaremos automaticamente a validade da sua assinatura.\n\nComo o plano anual possui duração de 12 meses e o pagamento será realizado ${hj?'hoje':'no dia '+Fd(Pd(s))}, ${dias?`adicionaremos ${dias} ${dias==1?'dia extra':'dias extras'} para que você não perca o período já pago na mensalidade anterior. Dessa forma, sua assinatura anual ficará válida até `:'sua assinatura anual ficará válida até '}${Fd(fe)}\n\nCombinado?`}
+function c3(){const a=num('i3a'),b=num('i3b'),m=num('i3m');if([a,b,m].some(isNaN)){dash(['r3a','r3d','r3t']);$('m3').value='';return}
+const ma=r2(a/12),mb=r2(b/12),d=r2(mb-ma),t=r2(d*m);$('r3a').textContent=R(ma)+' → '+R(mb);$('r3d').textContent=R(d);$('r3t').textContent=R(t);
+$('m3').value=`Sobre o upgrade do seu plano anual, segue o detalhamento:\n${R(a)} / 12 meses = ${R(ma)}\n${R(b)} / 12 meses = ${R(mb)}\nDiferença mensal: ${R(mb)} - ${R(ma)} = ${R(d)}\nComo restam ${m} meses de vigência: ${R(d)} x ${m} = ${R(t)}\nEsse valor corresponde à diferença total para realizar o upgrade.\nQualquer dúvida, fico à disposição para ajudar!`}
+function c4(){const a=num('i4a'),b=num('i4b');if([a,b].some(isNaN)){dash(['r4t']);$('m4').value='';return}
+const t=r2(b-a);$('r4t').textContent=R(t);
+$('m4').value=`Sobre o upgrade do seu plano anual:\nComo o pagamento do plano anual foi realizado há poucos dias, o cálculo é a diferença entre os valores dos planos:\n${R(b)} - ${R(a)} = ${R(t)}\nEsse valor corresponde à diferença para realizar o upgrade.\nQualquer dúvida, fico à disposição para ajudar!`}
+const CALC={'1':c1,'2':c2,'3':c3,'4':c4};
+// validações: erro bloqueia resultado e mensagem; aviso só informa
+function check(){const E=[[],[],[],[],[]],I=[[],[],[],[],[]],ids={1:['r1d','r1t'],2:['r2f','r2d','r2a','r2e'],3:['r3a','r3d','r3t'],4:['r4t']};
+const cmp=(k,a,b,m)=>{if(!isNaN(a)&&!isNaN(b)){if(b<a)E[k].push(`O plano novo (${R(b)}) é mais barato que o atual (${R(a)}): isso é downgrade, não upgrade. Confira os valores.`);else if(b==a)I[k].push('Plano novo e atual têm o mesmo valor: a diferença é R$ 0,00.')}
+if(!isNaN(m)&&(!Number.isInteger(m)||m<1||m>12))I[k].push('Informe os meses/parcelas restantes como número inteiro de 1 a 12.')};
+cmp(1,num('i1a'),num('i1b'),num('i1m'));cmp(3,num('i3a'),num('i3b'),num('i3m'));cmp(4,num('i4a'),num('i4b'),NaN);
+const u=iso('i2u'),s=iso('i2s');
+if(u&&s){if(s<u)E[2].push('A data do pedido é anterior à data da última mensalidade paga. Confira as datas.');else if(Pd(s)>Ad(Pd(u),30))I[2].push('A mensalidade já venceu antes do pedido: não há dias de crédito.')}
+['i2u','i2s'].forEach(i=>{if($(i).value.length==10&&!iso(i))E[2].push('Data inválida: use o formato dd/mm/aaaa.')});
+[1,2,3,4].forEach(k=>{const el=$('v'+k),all=E[k].map(x=>`<div class="ai">${IC.e}<span><b>Erro:</b> ${x}</span></div>`).concat(I[k].map(x=>`<div class="ai">${IC.i}<span>${x}</span></div>`)),html=all.join('');el.classList.toggle('hide',!all.length);el.classList.toggle('err',E[k].length>0);if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}$('why'+k).hidden=!E[k].length;if(E[k].length){$('w'+k).classList.add('hide');dash(ids[k]);$('m'+k).value=''}})}
+function fitAll(){[1,2,3,4].forEach(k=>{const t=$('m'+k);if(t.offsetParent){t.style.height='auto';t.style.height=Math.max(96,t.scrollHeight+2)+'px'}});document.querySelectorAll('[data-c]').forEach(b=>b.disabled=!$('m'+b.dataset.c.slice(1)).value)}
+const _w=warn;warn=()=>{_w();check();fitAll()};
+document.querySelectorAll('#panels input:not(#pt input)').forEach(e=>{const k=e.id[1];if(CALC[k])e.addEventListener('input',()=>{CALC[k]();warn()})});
+SEL.forEach(([s,i,k])=>{$(i).addEventListener('input',()=>syncSel(s,i,k));$(s).onchange=()=>{const e=$(s);if(e.value==='custom'){$(i).value='';$(i).focus();CALC[i[1]]();warn()}else if(e.value!==''){$(i).value=fmt(PL[e.value][k]);if(NM[s]&&!/^Personalizado/.test(PL[e.value][0]))$(NM[s]).value=PL[e.value][0];CALC[i[1]]();warn()}}});
+document.querySelectorAll('.mo input').forEach(e=>e.addEventListener('blur',()=>{const v=pn(e.value);if(!isNaN(v))e.value=fmt(v)}));
+// tabela de preços
+let lastDel=null,ut=null,armed=false;
+function tbl(){$('pt').innerHTML=PL.map((p,i)=>`<div class="prow"><div class="ph2"><label class="nm">Plano<input data-i="${i}" data-k="0" value="${esc(p[0])}"></label><button type="button" class="x" data-x="${i}" aria-label="Remover plano ${esc(p[0])}">✕</button></div><div class="nums">${[['Mensal',1],['Anual/mês',2],['Anual total',3]].map(([l,k])=>`<label>${l}<input data-i="${i}" data-k="${k}" inputmode="decimal" value="${fmt(p[k])}"></label>`).join('')}</div></div>`).join('');
+$('pt').querySelectorAll('input').forEach(e=>{e.oninput=()=>{const k=+e.dataset.k;PL[e.dataset.i][k]=k?(pn(e.value)||0):e.value;sv();rebuild();warn()};if(+e.dataset.k)e.onblur=()=>{const v=pn(e.value);if(!isNaN(v))e.value=fmt(v)}});
+$('pt').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x,u=$('undo');lastDel=[i,PL[i]];PL.splice(i,1);sv();tbl();rebuild();warn();
+u.classList.remove('hide');u.innerHTML=`Plano “${esc(lastDel[1][0])}” removido. <button type="button" class="btn sm" id="ub">Desfazer</button>`;
+$('ub').onclick=()=>{PL.splice(lastDel[0],0,lastDel[1]);sv();tbl();rebuild();warn();u.classList.add('hide')};clearTimeout(ut);ut=setTimeout(()=>u.classList.add('hide'),8000)})}
+$('padd').onclick=()=>{PL.push(['Novo plano',0,0,0]);sv();tbl();rebuild()};
+$('preset').onclick=()=>{const b=$('preset');if(!armed){armed=true;b.textContent='Clique de novo para confirmar';setTimeout(()=>{armed=false;b.textContent='Restaurar oficiais'},4000);return}armed=false;b.textContent='Restaurar oficiais';PL=OFF.map(x=>x.slice());sv();tbl();rebuild();warn()};
+// abas
+let last=0;
+function show(i){if(i<4)last=i;P.forEach((_,j)=>$('p'+j).classList.toggle('hide',j!=i));document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.p==i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('gear').classList.toggle('on',i==4);$('gear').setAttribute('aria-pressed',i==4);fitAll()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.p));
+$('gear').onclick=()=>show($('p4').classList.contains('hide')?4:last);
+$('tabs').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('#tabs button')],i=bs.indexOf(document.activeElement),n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(i<0||n===undefined)return;e.preventDefault();const t=bs[(i+n+bs.length)%bs.length];t.focus();show(+t.dataset.p)});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const t=$(b.dataset.c);if(!t.value)return;const fb=()=>{t.select();document.execCommand('copy')};try{const r=navigator.clipboard.writeText(t.value);if(r&&r.catch)r.catch(fb)}catch(e){fb()}const tt=b.querySelector('.t'),mm=b.querySelector('.m');tt.textContent='Copiado!';mm.hidden=true;b.classList.add('ok');setTimeout(()=>{tt.textContent='Copiar';mm.hidden=false;b.classList.remove('ok')},1500)});
+// calendário próprio (o nativo é bloqueado dentro do chat)
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+let pop=null,owner=null;const closePop=()=>{if(pop){pop.remove();pop=null}};
+const dk=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+function calHTML(y,m,sel,hj,ft){const st=new Date(Date.UTC(y,m,1)).getUTCDay(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+let h=`<div class="ph"><button type="button" data-n="-12" aria-label="Ano anterior">«</button><button type="button" data-n="-1" aria-label="Mês anterior">‹</button><b aria-live="polite">${MES[m]} ${y}</b><button type="button" data-n="1" aria-label="Próximo mês">›</button><button type="button" data-n="12" aria-label="Próximo ano">»</button></div><div class="pg">`+['D','S','T','Q','Q','S','S'].map(d=>`<i>${d}</i>`).join('')+'<span></span>'.repeat(st);
+for(let d=1;d<=n;d++){const k=dk(y,m,d);h+=`<button type="button" tabindex="${k==ft?0:-1}" data-d="${k}" class="${k==sel?'sel':''} ${k==hj?'hj':''}">${d}</button>`}
+return h+`</div><div class="pf"><button type="button" data-d="${hj}">Hoje</button></div>`}
+function openCal(t){closePop();const w=t.closest('.dt'),v=iso(t.id),b=v?Pd(v):null,now=new Date();let Y=b?b.getUTCFullYear():now.getFullYear(),M=b?b.getUTCMonth():now.getMonth(),fk=v||hojeISO();owner=t;
+pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Escolher data');w.appendChild(pop);
+const draw=foc=>{const ft=fk.slice(0,7)==dk(Y,M,1).slice(0,7)?fk:dk(Y,M,1);pop.innerHTML=calHTML(Y,M,iso(t.id),hojeISO(),ft);
+pop.querySelectorAll('[data-n]').forEach(x=>x.onclick=e=>{e.stopPropagation();const d=new Date(Date.UTC(Y,M+Number(x.dataset.n),1));Y=d.getUTCFullYear();M=d.getUTCMonth();draw(false)});
+pop.querySelectorAll('[data-d]').forEach(x=>x.onclick=e=>{e.stopPropagation();const[a,c,d]=x.dataset.d.split('-');t.value=d+'/'+c+'/'+a;t.dispatchEvent(new Event('input'));closePop();t.focus()});
+pop.onkeydown=e=>{const d=e.target.closest&&e.target.closest('.pg')&&e.target.dataset.d,mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!d||mv===undefined)return;e.preventDefault();const[a,c,x]=d.split('-').map(Number),n=new Date(Date.UTC(a,c-1,x+mv));fk=dk(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());Y=n.getUTCFullYear();M=n.getUTCMonth();draw(true)};
+if(foc){const f=pop.querySelector('.pg [data-d="'+ft+'"]');if(f)f.focus()}};draw(true)}
+document.querySelectorAll('.dt').forEach(w=>{const t=w.querySelector('input'),b=w.querySelector('.cal');
+t.addEventListener('input',()=>{const v=t.value.replace(/\D/g,'').slice(0,8);t.value=v.length>4?v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4):v.length>2?v.slice(0,2)+'/'+v.slice(2):v;t.setAttribute('aria-invalid',t.value.length==10&&!iso(t.id)?'true':'false');c2();warn()});
+b.onclick=e=>{e.stopPropagation();pop&&pop.parentNode==w?closePop():openCal(t)}});
+document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))closePop()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&pop){const o=owner;closePop();if(o)o.focus()}});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mv1=+b.dataset.v;document.querySelectorAll('.seg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});c1();warn()});
+tbl();rebuild();warn();
+</script>
+</body></html>
